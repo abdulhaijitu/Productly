@@ -1,0 +1,3 @@
+# shell script সার্ভারে চলে, তাই সব ফাইল LF থাকবে
+* text=auto eol=lf
+*.png binary

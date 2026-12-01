@@ -1,0 +1,57 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "productly",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // এই ঠিকানাগুলো Worker নিজে সামলায়: API, সাইটম্যাপ, আর পুরোনো সাইটের লিংক থেকে রিডাইরেক্ট
+    "run_worker_first": [
+      "/api/*", "/sitemap.xml", "/products", "/products/*", "/bundles", "/login", "/signup", "/dashboard",
+      "/checkout", "/contact", "/track-order", "/faq", "/refund-policy", "/terms", "/privacy"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "productly",
+      "database_id": "ed573ad9-204f-4fef-839a-58b717cbce88",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "BDPAY_BASE_URL": "https://payment.bdpayment.online",
+    // খালি রাখলে request-এর origin ব্যবহার হয়। লাইভে: "https://productlybd.com"
+    "SITE_URL": "",
+    // ইমেইল চালু করতে: এখানে প্রেরকের ঠিকানা দিন আর RESEND_API_KEY নামে Secret যোগ করুন। খালি থাকলে ইমেইল যায় না।
+    "EMAIL_FROM": ""
+  },
+  // প্রিভিউ সাইটের (preview ব্রাঞ্চ) নিজের আলাদা ডাটাবেস আছে: productly-preview। সেখানে যা-ই করা হোক, আসল দোকানে লাগে না।
+  // BD Pay-এর key প্রিভিউতে নেই, তাই সেখানে পেমেন্ট চলে না।
+  "previews": {
+    "vars": {
+      "BDPAY_BASE_URL": "https://payment.bdpayment.online",
+      "SITE_URL": "",
+      "EMAIL_FROM": ""
+    },
+    "d1_databases": [
+      { "binding": "DB", "database_id": "0d37e674-73bf-4d42-b084-da1ab4ef68b2" }
+    ]
+  },
+  // শুধু প্রিভিউ ডাটাবেসে migration চালানোর জন্য (npm run preview:build)। এই নামে কিছু deploy হয় না।
+  "env": {
+    "previewdb": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "productly-preview",
+          "database_id": "0d37e674-73bf-4d42-b084-da1ab4ef68b2",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
+}

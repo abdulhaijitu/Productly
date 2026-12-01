@@ -1,0 +1,23 @@
+feature,area,priority,original,clone,notes
+সাইট লোড হয় (সাদা পেজ নয়),stability,must,no,no,২৬ নভেম্বর হোম ও /products সাদা দেখিয়েছে
+সরল হোমপেজ: হেডার হিরো ক্যাটাগরি প্রোডাক্ট ফুটার,homepage,must,partial,no,নতুন ডিজাইনে আছে
+৬টি ডিজিটাল ক্যাটাগরি (active ক্যাটাগরি ডাটাবেস থেকে),catalog,must,partial,no,হোস্টিং ও SaaS লুকানো
+প্রোডাক্ট লিস্ট: সার্চ ফিল্টার সর্ট,catalog,must,yes,no,
+প্রোডাক্ট ডিটেইল: দাম প্ল্যান লাইসেন্স ধরন ডেলিভারি সময়,catalog,must,partial,no,লাইসেন্স ধরন মালিককে ভরতে হবে
+গেস্ট চেকআউট (শুধু ইমেইল ও WhatsApp),checkout,must,no,no,lovablecredit.com এর ধাঁচে
+bKash Nagad Rocket পেমেন্ট (BD Pay),payments,must,no,no,স্যান্ডবক্স নেই; ছোট অঙ্কে লাইভ টেস্ট
+অর্ডার নম্বর দিয়ে ট্র্যাক,orders,must,yes,no,
+WhatsApp ও ইমেইলে ডেলিভারি নোটিফিকেশন,delivery,must,partial,no,ইমেইল ডেলিভারি যাচাই হয়নি
+সব পেজে একই রিফান্ড ও ডেলিভারি নীতি,trust,must,no,no,আগে পেজভেদে আলাদা কথা ছিল
+মোবাইলে ঠিকঠাক লেআউট ও পড়া যায় এমন কনট্রাস্ট,design,must,partial,no,সাদার ওপর সাদা লেখার বাগ ছিল
+স্টক সিস্টেম (unlimited manual keys) ও রিজার্ভেশন,admin,should,no,no,
+অ্যাডমিন Downloads পেজ ঠিক করা,admin,should,no,no,HTTP 400 ছিল
+অ্যাডমিন ড্যাশবোর্ডের সঠিক সংখ্যা,admin,should,partial,no,
+কুপন,checkout,should,yes,no,
+পুরো সাইট বাংলায় (প্রোডাক্টের নাম ইংরেজি),content,should,partial,no,ইংরেজি বাংলা মিশে ছিল
+লগইন করা ক্রেতার ড্যাশবোর্ড,account,should,yes,no,
+ডিজিটাল বান্ডেল,catalog,could,yes,no,হোস্টিং-যুক্ত বান্ডেল বাদ
+উইশলিস্ট,account,could,yes,no,
+লাইট ও ডার্ক থিম টগল,design,could,partial,no,আগে এক থিম ঠিক করা দরকার
+হোস্টিং ডোমেইন SaaS প্রোডাক্ট,catalog,skip,yes,skip,মালিকের সিদ্ধান্ত: শুধু ডিজিটাল প্রোডাক্ট
+বানানো কাস্টমার সংখ্যা রিভিউ ও sold count,trust,skip,yes,skip,আসল ডাটার সাথে মেলে না

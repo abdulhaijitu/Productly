@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /payment/
+
+Sitemap: https://productlybd.com/sitemap.xml

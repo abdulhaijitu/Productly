@@ -1,0 +1,3 @@
+# লোকাল ডেভেলপমেন্টের জন্য। এই ফাইল কপি করে .dev.vars বানান (git-এ যাবে না)।
+BDPAY_API_KEY=এখানে-আপনার-key
+ENVIRONMENT=development

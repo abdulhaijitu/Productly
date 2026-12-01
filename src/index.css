@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #C2410C;
+  --color-brand-soft: #FFF7ED;
+  --color-brand-line: #FDBA74;
+  --color-brand-ink: #9A3412;
+  --color-ink: #1C1917;
+  --color-muted: #57534E;
+  --color-line: #E7E5E4;
+  --color-ground: #FBFAF7;
+  /* shadcn-ধাঁচের কম্পোনেন্টের (components/ui) জন্য টোকেন */
+  --color-background: #FBFAF7;
+  --color-foreground: #1C1917;
+  --color-muted-foreground: #57534E;
+  --color-primary: #C2410C;
+  --font-sans: "Hind Siliguri", system-ui, sans-serif;
+  --font-display: "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
+}
+
+body { margin: 0; background: var(--color-ground); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
